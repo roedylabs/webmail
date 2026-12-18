@@ -64,12 +64,12 @@ if ! _rm_foreign=$(find "$_rm_base" ! -user "$(id -u)" -print) || [ -n "$_rm_for
   return 1
 fi
 unset _rm_foreign _rm_real
-mkdir -p "$XDG_RUNTIME_DIR" "$XDG_CACHE_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$PNPM_HOME" &&
-  chmod 700 "$XDG_RUNTIME_DIR" || {
+if ! mkdir -p "$XDG_RUNTIME_DIR" "$XDG_CACHE_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$PNPM_HOME" ||
+  ! chmod 700 "$XDG_RUNTIME_DIR"; then
   echo "sandbox-env.sh: cannot set up the directories in $_rm_base" >&2
   unset _rm_base
   return 1
-}
+fi
 
 # A failed bootstrap returns non-zero, so that `. sandbox-env.sh && pnpm …`
 # stops instead of going on without pnpm.
@@ -92,9 +92,12 @@ if ! command -v pnpm >/dev/null 2>&1; then
     }
   fi
   unset _rm_src _rm_pin
-  mkdir -p "$_rm_base/bin" &&
-    "$_rm_base/corepack/node_modules/.bin/corepack" enable --install-directory "$_rm_base/bin" pnpm ||
-    { echo "sandbox-env.sh: corepack enable failed" >&2; unset _rm_base; return 1; }
+  if ! mkdir -p "$_rm_base/bin" ||
+    ! "$_rm_base/corepack/node_modules/.bin/corepack" enable --install-directory "$_rm_base/bin" pnpm; then
+    echo "sandbox-env.sh: corepack enable failed" >&2
+    unset _rm_base
+    return 1
+  fi
   export PATH="$_rm_base/bin:$PATH"
 fi
 unset _rm_base
