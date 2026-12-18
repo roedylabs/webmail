@@ -21,7 +21,7 @@
     "@sveltejs/adapter-static": "4.0.1",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@testing-library/svelte": "5.4.2",
-    "jsdom": "31.0.1",
+    "jsdom": "31.2.0",
     "svelte-check": "4.7.9",
     "typescript": "6.0.3",
     "vite": "8.4.2",
