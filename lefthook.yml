@@ -4,6 +4,8 @@ min_version: 2.2.0
 # Globs as in Git and ESLint: `*` stays within one directory, `**/` matches
 # any number of them.
 glob_matcher: doublestar
+# Jobs with `script` run <source_dir>/<hook>/<script>.
+source_dir: scripts/hooks
 
 commit-msg:
   jobs:
@@ -34,8 +36,11 @@ pre-commit:
 pre-push:
   piped: true
   jobs:
+    # A script, not `run`: lefthook skips `run` jobs when the branch has no
+    # unpushed files, and `git push origin HEAD:main` would get through.
     - name: no-push-to-main
-      run: sh scripts/hooks/pre-push-main.sh
+      script: no-push-to-main.sh
+      runner: sh
       use_stdin: true
     - name: web-lint
       run: pnpm lint

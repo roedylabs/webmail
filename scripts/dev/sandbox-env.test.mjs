@@ -144,6 +144,20 @@ describe('sandbox-env.sh failures', () => {
     assert.match(run.stderr, /installing corepack failed/);
   });
 
+  for (const name of ['run', 'cache']) {
+    test(`fails when the directory ${name} cannot be created, even with pnpm installed`, () => {
+      const run = source(`file-${name}`, (base, bin) => {
+        mkdirSync(base, { mode: 0o700 });
+        writeFileSync(join(base, name), '');
+        writeFileSync(join(bin, 'pnpm'), '#!/bin/sh\nexit 0\n');
+        chmodSync(join(bin, 'pnpm'), 0o755);
+      });
+      assert.notEqual(run.status, 0);
+      assert.doesNotMatch(run.stdout, /sourced/);
+      assert.match(run.stderr, /cannot set up the directories/);
+    });
+  }
+
   test('refuses executables that another user planted in the base', () => {
     // Files of another user cannot be created without root; a find that reports
     // one for the ownership probe stands in for them.

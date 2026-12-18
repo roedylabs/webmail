@@ -3,8 +3,8 @@
 | Workflow | Runs on | What it does |
 | --- | --- | --- |
 | [CI](ci.yml) | PR, merge queue, main, weekly | Lint (ESLint, Prettier, ShellCheck, actionlint), web app (types, tests, build), server (rustfmt, Clippy, tests), dependencies (cargo deny, licenses) |
-| [Pull request](pr.yml) | PR | Conventional Commit title, dependency review |
-| [CodeQL](codeql.yml) | PR, main, weekly | Code scanning of workflows, TypeScript and Rust |
+| [Pull request](pr.yml) | PR, merge queue (status only) | Conventional Commit title, dependency review |
+| [CodeQL](codeql.yml) | PR, merge queue, main, weekly | Code scanning of workflows, TypeScript and Rust |
 | [Scorecard](scorecard.yml) | main, weekly | OpenSSF Scorecard |
 
 ## Required checks
