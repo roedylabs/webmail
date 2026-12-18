@@ -1,0 +1,6 @@
+# actionlint configuration (https://github.com/rhysd/actionlint/blob/main/docs/config.md).
+# The workflows use GitHub's runners and no configuration variables (`vars.*`);
+# actionlint reports both until they are listed here.
+self-hosted-runner:
+  labels: []
+config-variables: []

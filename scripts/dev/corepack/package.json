@@ -1,0 +1,8 @@
+{
+  "name": "roedy-webmail-dev-corepack",
+  "private": true,
+  "description": "Corepack for scripts/dev/sandbox-env.sh, pinned by version and integrity hash (npm ci).",
+  "dependencies": {
+    "corepack": "0.37.0"
+  }
+}

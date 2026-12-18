@@ -1,0 +1,15 @@
+[package]
+name = "roedy-webmail-server"
+description = "Roedy Webmail: email for Roedy Hub, on Stalwart over JMAP"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "roedy-webmail"
+path = "src/main.rs"
+
+[lints]
+workspace = true

@@ -1,0 +1,15 @@
+# Prettier only formats code of the pnpm workspace; docs, YAML and Rust stay as
+# they are (tables and lists are aligned by hand).
+*.md
+*.yml
+*.yaml
+*.toml
+pnpm-lock.yaml
+Cargo.lock
+crates/
+target/
+.pnpm-store/
+
+# Generated files
+**/build/
+**/.svelte-kit/
