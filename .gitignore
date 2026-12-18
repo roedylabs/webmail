@@ -1,0 +1,27 @@
+# Dependencies and build output
+node_modules
+target/
+build/
+dist/
+.svelte-kit/
+coverage/
+*.tsbuildinfo
+# pnpm creates the store inside the project when the default store lives on a
+# different file system (e.g. in a container)
+/.pnpm-store/
+
+# Runtime data and secrets (never in the repo)
+/data/
+*.sqlite3
+*.sqlite3-*
+secret.key
+.env
+.env.*
+!.env.example
+
+# Tools and editors (further local exclusions belong in .git/info/exclude)
+lefthook-local.yml
+.idea/
+.vscode/
+.DS_Store
+*.log

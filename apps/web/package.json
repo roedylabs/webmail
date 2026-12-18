@@ -1,0 +1,30 @@
+{
+  "name": "@roedy/webmail-web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SvelteKit SPA of Roedy Webmail",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync": "svelte-kit sync",
+    "check": "pnpm run sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "test": "pnpm run sync && vitest run"
+  },
+  "dependencies": {
+    "@sveltejs/kit": "3.5.2",
+    "svelte": "5.60.2"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@testing-library/svelte": "5.4.2",
+    "jsdom": "31.0.1",
+    "svelte-check": "4.7.9",
+    "typescript": "6.0.3",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

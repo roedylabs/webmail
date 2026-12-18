@@ -1,0 +1,7 @@
+{
+  "extends": ["../../tsconfig.base.json", "$app/tsconfig"],
+  "compilerOptions": {
+    "types": ["$app/types"]
+  },
+  "include": ["src", "*.ts"]
+}

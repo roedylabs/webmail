@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit review settings: https://docs.coderabbit.ai/reference/configuration
+
+language: en-US
+early_access: false
+tone_instructions: >-
+  Be concise and concrete. Prioritise correctness, security and accessibility
+  over style; formatting is enforced by rustfmt, ESLint and Prettier.
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  poem: false
+  sequence_diagrams: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches: [main]
+    ignore_title_keywords: ["chore(release)"]
+  path_filters:
+    - "!pnpm-lock.yaml"
+    - "!Cargo.lock"
+  path_instructions:
+    - path: "crates/**/*.rs"
+      instructions: >-
+        Rust backend. Watch for blocking calls on async tasks, unbounded
+        allocations from request input, missing authorization checks, secrets
+        or tokens in logs, and SQL built from strings. Errors returned to
+        clients must not leak internals.
+    - path: "apps/web/src/**/*.{ts,svelte}"
+      instructions: >-
+        Svelte 5 with runes, SvelteKit as a SPA under the base path /webmail.
+        Check keyboard access, focus handling and ARIA for interactive elements.
+    - path: ".github/workflows/*.yml"
+      instructions: >-
+        Actions are pinned to full commit SHAs with a version comment;
+        permissions are least privilege per job; untrusted input is never
+        interpolated into run scripts.
+  tools:
+    shellcheck:
+      enabled: true
+    actionlint:
+      enabled: true
+    markdownlint:
+      enabled: true
+    yamllint:
+      enabled: true
+    gitleaks:
+      enabled: true
+    clippy:
+      enabled: true
+    eslint:
+      enabled: true
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  code_guidelines:
+    enabled: true
+    filePatterns:
+      - CONTRIBUTING.md

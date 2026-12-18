@@ -1,0 +1,38 @@
+{
+  "name": "roedy-webmail",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Email for Roedy Hub, on Stalwart over JMAP",
+  "license": "AGPL-3.0-only",
+  "repository": "github:roedylabs/webmail",
+  "type": "module",
+  "packageManager": "pnpm@12.15.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "prepare": "lefthook install || echo 'Note: Git hooks not installed, please run: pnpm exec lefthook install' >&2",
+    "dev": "pnpm --filter @roedy/webmail-web dev",
+    "check": "pnpm -r --if-present run check",
+    "lint": "pnpm --filter @roedy/webmail-web sync && eslint . && prettier --check apps scripts *.js *.json",
+    "format": "pnpm --filter @roedy/webmail-web sync && prettier --write apps scripts *.js *.json && eslint --fix .",
+    "test": "pnpm -r --if-present run test && node --test scripts/",
+    "build": "pnpm -r --if-present run build",
+    "licenses:server": "mkdir -p target && cargo about generate --format json --locked -o target/licenses-server.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-svelte": "3.24.1",
+    "git-cliff": "2.14.2",
+    "globals": "17.15.0",
+    "lefthook": "2.3.2",
+    "prettier": "3.10.2",
+    "prettier-plugin-svelte": "4.2.0",
+    "rust-just": "1.59.0",
+    "svelte": "5.60.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0"
+  }
+}
